@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 
 export async function PUT(
   req: NextRequest,
@@ -11,7 +11,7 @@ export async function PUT(
   const { id } = await context.params;
   const body = await req.json();
 
-  const payment = updateStore((store) => {
+  const payment = await updateStoreAsync((store) => {
     const p = store.payments.find((x) => x.id === id);
     if (!p) return null;
     p.status = body.status || p.status;

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import { formatPoojaPrice } from "@/lib/pooja";
 import { generateRef, sanitizeWhatsApp } from "@/lib/utils";
 import type { PoojaBooking } from "@/lib/types";
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     }
 
     const input = parsed.data;
-    const outcome = updateStore((store) => {
+    const outcome = await updateStoreAsync((store) => {
       const pooja = (store.poojaServices || []).find(
         (p) => p.id === input.poojaId && p.isActive
       );

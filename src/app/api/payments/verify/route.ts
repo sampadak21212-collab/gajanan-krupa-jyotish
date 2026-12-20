@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import { verifyPaymentSignature } from "@/lib/auth";
 
 const verifySchema = z.object({
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
 
     const { paymentId, webhookToken, outcome } = parsed.data;
 
-    const result = updateStore((store) => {
+    const result = await updateStoreAsync((store) => {
       const payment = store.payments.find((p) => p.id === paymentId);
       if (!payment) {
         return { error: "Payment record not found", status: 404 as const };

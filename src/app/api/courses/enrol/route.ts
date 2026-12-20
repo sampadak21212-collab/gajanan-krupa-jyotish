@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import { generateRef } from "@/lib/utils";
 import { signPaymentPayload } from "@/lib/auth";
 import type { CourseEnrolment, PaymentRecord } from "@/lib/types";
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const outcome = updateStore((store) => {
+    const outcome = await updateStoreAsync((store) => {
       const course = store.courses.find((c) => c.id === input.courseId && c.published);
       if (!course) {
         return { error: "Course not found.", status: 404 as const };

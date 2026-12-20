@@ -5,11 +5,26 @@ import { createSeedStore } from "./defaults";
 import { createSeedPoojaServices } from "./poojaDefaults";
 import { sortPoojaServices } from "./pooja";
 import { generateTimeSlots } from "./utils";
+import { getSupabaseAdmin, isSupabaseConfigured } from "./supabase";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
+const APP_STATE_ROW_ID = "primary";
 
-function ensureStoreFile(): void {
+function ensureMigrations(parsed: StoreData): { data: StoreData; dirty: boolean } {
+  let dirty = false;
+  if (!Array.isArray(parsed.poojaServices)) {
+    parsed.poojaServices = createSeedPoojaServices();
+    dirty = true;
+  }
+  if (!Array.isArray(parsed.poojaBookings)) {
+    parsed.poojaBookings = [];
+    dirty = true;
+  }
+  return { data: parsed, dirty };
+}
+
+function ensureLocalStoreFile(): void {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
@@ -19,43 +34,108 @@ function ensureStoreFile(): void {
   }
 }
 
-export function readStore(): StoreData {
-  ensureStoreFile();
+function readLocalStore(): StoreData {
+  ensureLocalStoreFile();
   const raw = fs.readFileSync(STORE_PATH, "utf8");
   try {
     const parsed = JSON.parse(raw) as StoreData;
-    // Safe backward-compatible migration for Pooja Services & Bookings
-    let dirty = false;
-    if (!Array.isArray(parsed.poojaServices)) {
-      parsed.poojaServices = createSeedPoojaServices();
-      dirty = true;
-    }
-    if (!Array.isArray(parsed.poojaBookings)) {
-      parsed.poojaBookings = [];
-      dirty = true;
-    }
-    if (dirty) {
-      writeStore(parsed);
-    }
-    return parsed;
+    const { data, dirty } = ensureMigrations(parsed);
+    if (dirty) writeLocalStore(data);
+    return data;
   } catch {
     const seed = createSeedStore();
-    writeStore(seed);
+    writeLocalStore(seed);
     return seed;
   }
 }
 
-export function writeStore(data: StoreData): void {
-  ensureStoreFile();
+function writeLocalStore(data: StoreData): void {
+  ensureLocalStoreFile();
   const tmpPath = `${STORE_PATH}.tmp`;
   fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
   fs.renameSync(tmpPath, STORE_PATH);
 }
 
+/**
+ * Reads the application store from Supabase Postgres when configured,
+ * falling back to local `data/store.json` for offline local development.
+ */
+export async function readStoreAsync(): Promise<StoreData> {
+  if (!isSupabaseConfigured()) {
+    return readLocalStore();
+  }
+
+  const supabase = getSupabaseAdmin();
+  const { data: row, error } = await supabase
+    .from("app_state")
+    .select("data")
+    .eq("id", APP_STATE_ROW_ID)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Supabase read failed: ${error.message}`);
+  }
+
+  if (!row || !row.data) {
+    const seed = createSeedStore();
+    await writeStoreAsync(seed);
+    return seed;
+  }
+
+  const { data, dirty } = ensureMigrations(row.data as StoreData);
+  if (dirty) {
+    await writeStoreAsync(data);
+  }
+  return data;
+}
+
+/**
+ * Persists the entire application store to Supabase Postgres when configured,
+ * or atomically to local `data/store.json` otherwise.
+ */
+export async function writeStoreAsync(data: StoreData): Promise<void> {
+  if (!isSupabaseConfigured()) {
+    writeLocalStore(data);
+    return;
+  }
+
+  const supabase = getSupabaseAdmin();
+  const { error } = await supabase.from("app_state").upsert(
+    {
+      id: APP_STATE_ROW_ID,
+      data,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "id" }
+  );
+
+  if (error) {
+    throw new Error(`Supabase write failed: ${error.message}`);
+  }
+}
+
+export async function updateStoreAsync<T>(
+  fn: (store: StoreData) => T | Promise<T>
+): Promise<T> {
+  const store = await readStoreAsync();
+  const result = await fn(store);
+  await writeStoreAsync(store);
+  return result;
+}
+
+// Legacy sync exports kept for compatibility only if local file is used
+export function readStore(): StoreData {
+  return readLocalStore();
+}
+
+export function writeStore(data: StoreData): void {
+  writeLocalStore(data);
+}
+
 export function updateStore<T>(fn: (store: StoreData) => T): T {
-  const store = readStore();
+  const store = readLocalStore();
   const result = fn(store);
-  writeStore(store);
+  writeLocalStore(store);
   return result;
 }
 

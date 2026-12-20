@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { readStore } from "@/lib/store";
+import { readStoreAsync } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const store = readStore();
+  const store = await readStoreAsync();
   const stats = {
     newAppointments: store.appointments.filter((a) => a.bookingStatus === "Pending").length,
     confirmedAppointments: store.appointments.filter((a) => a.bookingStatus === "Confirmed").length,

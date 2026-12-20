@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import type { Course } from "@/lib/types";
 
 export async function POST(req: NextRequest) {
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     published: body.published !== false,
     createdAt: new Date().toISOString(),
   };
-  updateStore((store) => {
+  await updateStoreAsync((store) => {
     store.courses.unshift(course);
   });
   return NextResponse.json({ course }, { status: 201 });

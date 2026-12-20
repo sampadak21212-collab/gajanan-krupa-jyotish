@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 
 export async function PUT(req: NextRequest) {
   const session = await getAdminSession();
@@ -9,7 +9,7 @@ export async function PUT(req: NextRequest) {
   }
   try {
     const body = await req.json();
-    const result = updateStore((store) => {
+    const result = await updateStoreAsync((store) => {
       if (body.availability) {
         store.availability = { ...store.availability, ...body.availability };
       }

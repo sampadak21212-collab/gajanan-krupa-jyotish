@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 
 export async function PUT(
   req: NextRequest,
@@ -11,7 +11,7 @@ export async function PUT(
   const { id } = await context.params;
   const body = await req.json();
 
-  const feedback = updateStore((store) => {
+  const feedback = await updateStoreAsync((store) => {
     const idx = store.feedback.findIndex((f) => f.id === id);
     if (idx === -1) return null;
     store.feedback[idx] = { ...store.feedback[idx], ...body, id };
@@ -29,7 +29,7 @@ export async function DELETE(
   const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await context.params;
-  updateStore((store) => {
+  await updateStoreAsync((store) => {
     store.feedback = store.feedback.filter((f) => f.id !== id);
   });
   return NextResponse.json({ ok: true });

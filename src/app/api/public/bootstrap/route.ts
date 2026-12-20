@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { readStore, sanitizePublicStore } from "@/lib/store";
+import { readStoreAsync, sanitizePublicStore } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const store = readStore();
+  const store = await readStoreAsync();
   return NextResponse.json(sanitizePublicStore(store));
 }

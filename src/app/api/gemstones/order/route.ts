@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import { generateRef } from "@/lib/utils";
 import { signPaymentPayload } from "@/lib/auth";
 import type { GemstoneOrder, PaymentRecord } from "@/lib/types";
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const outcome = updateStore((store) => {
+    const outcome = await updateStoreAsync((store) => {
       const product = store.gemstones.find((g) => g.id === input.productId && g.published);
       if (!product || product.stockStatus === "out_of_stock") {
         return { error: "Gemstone is currently unavailable.", status: 404 as const };

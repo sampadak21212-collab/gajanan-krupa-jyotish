@@ -2,17 +2,20 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Gajanan Krupa Jyotish | Vedic Astrology, Courses, Gemstones & Consultations",
+  metadataBase: new URL(SITE_URL),
+  title: "Gajanan Krupa Jyotish | Vedic Astrology, Pooja Services & Consultations",
   description:
-    "Authentic Vedic astrology consultations (online & in-person), structured Jyotish courses, and energised natural gemstones in Marathi, Hindi, and English.",
+    "Authentic Vedic astrology consultations, sacred Pooja services, structured Jyotish courses, and honest gemstone suggestions in Marathi, Hindi, and English.",
   openGraph: {
     title: "Gajanan Krupa Jyotish | Sacred Vedic Astrology",
     description:
-      "Book online or offline consultations, enrol in astrology courses, and explore certified gemstones in Marathi, Hindi & English.",
+      "Book online or offline consultations, sacred Pooja services, and astrology courses in Marathi, Hindi & English.",
     type: "website",
     locale: "en_IN",
-    images: ["/images/hero-banner.jpg"],
+    images: ["/images/gajanan-banner-top.jpg"],
   },
 };
 

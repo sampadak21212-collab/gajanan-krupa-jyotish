@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { readStore } from "@/lib/store";
+import { readStoreAsync } from "@/lib/store";
 import {
   checkLoginRateLimit,
   createSessionToken,
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const store = readStore();
+    const store = await readStoreAsync();
     const admin = store.admins.find(
       (a) => a.email.toLowerCase() === email && a.active
     );

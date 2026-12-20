@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import type { GalleryItem } from "@/lib/types";
 
 export async function POST(req: NextRequest) {
@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Media URL is required" }, { status: 400 });
   }
 
-  const item = updateStore((store) => {
+  const item = await updateStoreAsync((store) => {
     const g: GalleryItem = {
       id: `gal-${Date.now()}`,
       type: body.type === "video" ? "video" : "image",

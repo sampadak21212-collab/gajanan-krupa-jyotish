@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import { extractYouTubeId } from "@/lib/utils";
 import type { YouTubeVideo } from "@/lib/types";
 
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid YouTube URL or 11-character ID" }, { status: 400 });
   }
 
-  const video = updateStore((store) => {
+  const video = await updateStoreAsync((store) => {
     const v: YouTubeVideo = {
       id: `yt-${Date.now()}`,
       videoId,

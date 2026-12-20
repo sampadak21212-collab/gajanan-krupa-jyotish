@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import { extractYouTubeId } from "@/lib/utils";
 
 export async function PUT(
@@ -12,7 +12,7 @@ export async function PUT(
   const { id } = await context.params;
   const body = await req.json();
 
-  const video = updateStore((store) => {
+  const video = await updateStoreAsync((store) => {
     const idx = store.youtubeVideos.findIndex((v) => v.id === id);
     if (idx === -1) return null;
     const nextUrl = body.url || store.youtubeVideos[idx].url;
@@ -38,7 +38,7 @@ export async function DELETE(
   const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await context.params;
-  updateStore((store) => {
+  await updateStoreAsync((store) => {
     store.youtubeVideos = store.youtubeVideos.filter((v) => v.id !== id);
   });
   return NextResponse.json({ ok: true });

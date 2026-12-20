@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { readStore, updateStore } from "@/lib/store";
+import { readStoreAsync, updateStoreAsync } from "@/lib/store";
 import {
   poojaServiceSchema,
   slugifyPoojaName,
@@ -14,7 +14,7 @@ export async function GET() {
   const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const store = readStore();
+  const store = await readStoreAsync();
   const services = sortPoojaServices(store.poojaServices || [], "price_asc");
   const bookings = store.poojaBookings || [];
   const stats = {
@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
       updatedAt: now,
     };
 
-    updateStore((store) => {
+    await updateStoreAsync((store) => {
       store.poojaServices = store.poojaServices || [];
       store.poojaServices.push(service);
     });

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readStore } from "@/lib/store";
+import { readStoreAsync } from "@/lib/store";
 import { sortPoojaServices, type PoojaSortOption } from "@/lib/pooja";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
   const sortParam = (req.nextUrl.searchParams.get("sort") || "price_asc") as PoojaSortOption;
   const sortBy = ALLOWED_SORTS.has(sortParam) ? sortParam : "price_asc";
 
-  const store = readStore();
+  const store = await readStoreAsync();
   // Strictly return ONLY active services for public users
   const activeServices = (store.poojaServices || []).filter((s) => s.isActive);
   const sorted = sortPoojaServices(activeServices, sortBy);

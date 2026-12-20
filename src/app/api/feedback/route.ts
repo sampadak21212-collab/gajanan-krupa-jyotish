@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import type { Feedback } from "@/lib/types";
 
 const feedbackSchema = z.object({
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    updateStore((store) => {
+    await updateStoreAsync((store) => {
       store.feedback.unshift(entry);
     });
 

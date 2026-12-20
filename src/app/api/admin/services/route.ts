@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAdminSession } from "@/lib/auth";
-import { readStore, updateStore } from "@/lib/store";
+import { readStoreAsync, updateStoreAsync } from "@/lib/store";
 import type { ServiceType } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +27,7 @@ export async function GET() {
   const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const store = readStore();
+  const store = await readStoreAsync();
   const services = store.services || [];
   const stats = {
     total: services.length,
@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
       icon: v.icon,
     };
 
-    updateStore((store) => {
+    await updateStoreAsync((store) => {
       store.services = store.services || [];
       store.services.push(service);
     });

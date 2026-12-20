@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 
 const patchSchema = z.object({
   name: z
@@ -52,7 +52,7 @@ export async function PUT(
     }
 
     const v = parsed.data;
-    const updated = updateStore((store) => {
+    const updated = await updateStoreAsync((store) => {
       const idx = (store.services || []).findIndex((s) => s.id === id);
       if (idx === -1) return null;
       const cur = store.services[idx];
@@ -103,7 +103,7 @@ export async function DELETE(
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await context.params;
-  const deleted = updateStore((store) => {
+  const deleted = await updateStoreAsync((store) => {
     const before = (store.services || []).length;
     store.services = (store.services || []).filter((s) => s.id !== id);
     return store.services.length < before;

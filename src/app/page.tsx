@@ -1,10 +1,10 @@
-import { readStore, sanitizePublicStore } from "@/lib/store";
+import { readStoreAsync, sanitizePublicStore } from "@/lib/store";
 import { PublicHomeClient } from "@/components/PublicHomeClient";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const store = readStore();
+export default async function HomePage() {
+  const store = await readStoreAsync();
   const initialData = sanitizePublicStore(store);
 
   const jsonLd = {

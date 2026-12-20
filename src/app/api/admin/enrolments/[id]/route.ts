@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 
 export async function PUT(
   req: NextRequest,
@@ -11,7 +11,7 @@ export async function PUT(
   const { id } = await context.params;
   const body = await req.json();
 
-  const enrolment = updateStore((store) => {
+  const enrolment = await updateStoreAsync((store) => {
     const idx = store.enrolments.findIndex((e) => e.id === id);
     if (idx === -1) return null;
     store.enrolments[idx] = { ...store.enrolments[idx], ...body, id };

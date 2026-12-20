@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { updateStore } from "@/lib/store";
+import { updateStoreAsync } from "@/lib/store";
 import { poojaServiceSchema, slugifyPoojaName } from "@/lib/pooja";
 
 export async function PUT(
@@ -13,7 +13,7 @@ export async function PUT(
   const { id } = await context.params;
   try {
     const body = await req.json();
-    const result = updateStore((store) => {
+    const result = await updateStoreAsync((store) => {
       const list = store.poojaServices || [];
       const idx = list.findIndex((s) => s.id === id);
       if (idx === -1) return { error: "Service not found", status: 404 as const };
@@ -95,7 +95,7 @@ export async function DELETE(
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await context.params;
-  const deleted = updateStore((store) => {
+  const deleted = await updateStoreAsync((store) => {
     const before = (store.poojaServices || []).length;
     store.poojaServices = (store.poojaServices || []).filter((s) => s.id !== id);
     return store.poojaServices.length < before;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { readStore, sanitizePublicStore } from "@/lib/store";
+import { readStoreAsync, sanitizePublicStore } from "@/lib/store";
 import { HeaderNav } from "@/components/sections/HeaderNav";
 import { PoojaServicesSection } from "@/components/sections/PoojaServicesSection";
 import { ContactFooterSection } from "@/components/sections/ContactFooterSection";
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     "Browse authentic Vedic Pooja Services, Shanti rituals, Shraddha rites, Vastu Shanti, and Vedic Lagna packages sorted transparently by Dakshina.",
 };
 
-export default function PoojaServicesPage() {
-  const store = readStore();
+export default async function PoojaServicesPage() {
+  const store = await readStoreAsync();
   const publicData = sanitizePublicStore(store);
 
   return (

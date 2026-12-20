@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getSlotsForDate, updateStore } from "@/lib/store";
+import { getSlotsForDate, updateStoreAsync } from "@/lib/store";
 import { generateRef } from "@/lib/utils";
 import { signPaymentPayload } from "@/lib/auth";
 import type { Appointment, PaymentRecord } from "@/lib/types";
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 
     const input = parsed.data;
 
-    const outcome = updateStore((store) => {
+    const outcome = await updateStoreAsync((store) => {
       const service = store.services.find((s) => s.id === input.serviceId && s.active);
       if (!service) {
         return { error: "Selected consultation service is unavailable.", status: 404 as const };

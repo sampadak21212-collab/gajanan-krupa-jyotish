@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cosmos-950: #050711;
+  --color-cosmos-900: #090d1f;
+  --color-cosmos-800: #0f1530;
+  --color-cosmos-700: #172045;
+  --color-gold-100: #fdf4d9;
+  --color-gold-200: #f6e09e;
+  --color-gold-300: #ecd078;
+  --color-gold-400: #d9b24c;
+  --color-gold-500: #c0932e;
+  --color-gold-600: #9a711b;
+  --color-saffron-400: #f08c4b;
+  --color-saffron-500: #d96b27;
+  --color-ivory: #f8f2e4;
+  --font-display: "Cinzel", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050711;
+  color: #f8f2e4;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(217, 178, 76, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 28%, rgba(217, 107, 39, 0.08), transparent 60%),
+    linear-gradient(180deg, #050711 0%, #090d1f 42%, #060916 100%);
+  color: #f8f2e4;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Cinzel", "Noto Sans Devanagari", Georgia, serif;
+}
+
+/* Gold Foil Text Gradient */
+.text-gold-foil {
+  background: linear-gradient(135deg, #fff1c2 0%, #e5bf62 35%, #c79630 68%, #fae5a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated Shimmer Sweep */
+@keyframes shimmerSweep {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(217, 178, 76, 0.1) 0%,
+    rgba(217, 178, 76, 0.1) 35%,
+    rgba(255, 236, 179, 0.34) 50%,
+    rgba(217, 178, 76, 0.1) 65%,
+    rgba(217, 178, 76, 0.1) 100%
+  );
+  background-size: 220% 100%;
+  animation: shimmerSweep 4.8s ease-in-out infinite;
+}
+
+/* Slow Celestial Rotation */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinSlowReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 48s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinSlowReverse 32s linear infinite;
+}
+
+/* Subtle Sacred Pulse */
+@keyframes sacredPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.animate-sacred-pulse {
+  animation: sacredPulse 4s ease-in-out infinite;
+}
+
+/* Contact beacon ping ring */
+@keyframes beaconRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  75%, 100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-beacon-ring {
+  animation: beaconRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Twinkle Stars */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* Contact Marquee Strip */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Premium Glass Panel */
+.glass-card {
+  background: linear-gradient(155deg, rgba(20, 27, 56, 0.72) 0%, rgba(10, 14, 30, 0.82) 100%);
+  border: 1px solid rgba(217, 178, 76, 0.22);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 60px -25px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 241, 194, 0.08);
+}
+
+.glass-card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(236, 208, 120, 0.55);
+  box-shadow: 0 24px 65px -20px rgba(0, 0, 0, 0.9), 0 0 32px -12px rgba(217, 178, 76, 0.32);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060812;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 178, 76, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 178, 76, 0.65);
+}
+
+/* Custom subtle gold divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(236, 208, 120, 0.55) 50%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-sacred-pulse,
+  .animate-beacon-ring,
+  .animate-twinkle,
+  .animate-marquee,
+  .gold-shimmer {
+    animation: none !important;
+  }
+}

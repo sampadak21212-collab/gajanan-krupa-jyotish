@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#8C1E33"/>
+      <stop offset="56%" stop-color="#530E1C"/>
+      <stop offset="100%" stop-color="#27050C"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#FFE8AE" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#D4A23E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#530E1C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5D4"/>
+      <stop offset="48%" stop-color="#E6BA56"/>
+      <stop offset="100%" stop-color="#9A6D1C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#bg)"/>
+  <rect x="20" y="20" width="760" height="500" rx="22" fill="none" stroke="url(#gold)" stroke-opacity="0.4" stroke-width="1.5"/>
+  <circle cx="400" cy="270" r="224" fill="url(#halo)"/>
+  <!-- Toran garland drape -->
+  <path d="M90 100 Q245 168 400 100 Q555 168 710 100" fill="none" stroke="#F0A53C" stroke-width="5" stroke-dasharray="10 6"/>
+  <!-- Twin ceremonial wedding rings/mandala arches -->
+  <circle cx="348" cy="268" r="96" fill="none" stroke="url(#gold)" stroke-width="2.2" opacity="0.88"/>
+  <circle cx="452" cy="268" r="96" fill="none" stroke="url(#gold)" stroke-width="2.2" opacity="0.88"/>
+  <circle cx="348" cy="268" r="78" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="4 6" opacity="0.6"/>
+  <circle cx="452" cy="268" r="78" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="4 6" opacity="0.6"/>
+  <!-- Central Sacred Lotus -->
+  <path d="M400 206 C424 238 424 282 400 318 C376 282 376 238 400 206 Z" fill="url(#gold)"/>
+  <path d="M400 232 C438 242 454 274 440 306 C418 294 404 272 400 232 Z" fill="url(#gold)" opacity="0.8"/>
+  <path d="M400 232 C362 242 346 274 360 306 C382 294 396 272 400 232 Z" fill="url(#gold)" opacity="0.8"/>
+  <circle cx="400" cy="272" r="8" fill="#5B1120"/>
+  <!-- Ornate Sacred Bells below -->
+  <path d="M236 392 Q256 364 276 392 Z" fill="url(#gold)" opacity="0.7"/>
+  <path d="M524 392 Q544 364 564 392 Z" fill="url(#gold)" opacity="0.7"/>
+  <path d="M270 434 Q400 462 530 434" fill="none" stroke="url(#gold)" stroke-opacity="0.55" stroke-width="1.6"/>
+</svg>
